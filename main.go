@@ -28,10 +28,13 @@ type application struct {
 	logger           *minimal.Minimal
 }
 
+var Version = "dev"
+
 func (application *application) command() *cli.Command {
 	return &cli.Command{
-		Name:  "archive",
-		Usage: "stream remote artifacts directly into compressed archives",
+		Name:    "archive",
+		Usage:   "stream remote artifacts directly into compressed archives",
+		Version: Version,
 		Commands: []*cli.Command{
 			application.gitCommand(),
 			application.huggingFaceCommand(),
